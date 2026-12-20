@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tushar Solanki | Computer Science & Full-Stack / AI Developer</title>
+  <meta name="description" content="Portfolio of Tushar Ajitbhai Solanki — Computer Science & Engineering undergraduate at KSV / LDRP-ITR specializing in DSA, Full-Stack Web Development, and Deep Learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            accent: { DEFAULT: '#6366f1', light: '#818cf8', dark: '#4f46e5' },
+          },
+          animation: { 'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite' },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(113, 113, 122, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.7); }
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(128, 128, 128, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(128, 128, 128, 0.07) 1px, transparent 1px);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .spotlight-card { position: relative; overflow: hidden; }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.14), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .cursor-blink { animation: blink 1s step-end infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-300 transition-colors duration-300">
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 z-[60] w-0 transition-all duration-75"></div>
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-grid"></div>
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-indigo-500/15 dark:bg-indigo-500/10 blur-[120px] animate-pulse-slow"></div>
+    <div class="absolute bottom-0 right-0 w-[460px] h-[460px] rounded-full bg-sky-500/10 dark:bg-sky-500/5 blur-[120px]"></div>
+  </div>
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/75 dark:bg-[#09090b]/75 border-b border-zinc-200/70 dark:border-zinc-800/70">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-mono font-semibold text-base tracking-tight flex items-center gap-2 group">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">TS</span>
+        <span class="hidden sm:inline text-zinc-900 dark:text-zinc-100">tushar<span class="text-indigo-500">.dev</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#about" class="nav-link px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">About</a>
+        <a href="#skills" class="nav-link px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Skills</a>
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Projects</a>
+        <a href="#credentials" class="nav-link px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Education</a>
+        <a href="#contact" class="nav-link px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" aria-label="Toggle theme" class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition shadow-sm">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          Hire Me
+        </a>
+        <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090b] px-5 py-4 space-y-2">
+      <a href="#about" class="mobile-link block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">About</a>
+      <a href="#skills" class="mobile-link block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Skills</a>
+      <a href="#projects" class="mobile-link block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Projects</a>
+      <a href="#credentials" class="mobile-link block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Education &amp; Certifications</a>
+      <a href="#contact" class="mobile-link block py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Contact</a>
+    </div>
+  </header>
+  <main id="top" class="max-w-5xl mx-auto px-5 sm:px-6">
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 mb-6">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        Open to Software Engineering Internships &amp; Placements
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1]">
+        Hi, I'm <span class="bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-400 bg-clip-text text-transparent">Tushar Solanki</span>.
+      </h1>
+      <div class="mt-4 text-lg sm:text-2xl font-mono font-medium text-zinc-600 dark:text-zinc-300 h-8 flex items-center">
+        <span class="text-indigo-500 mr-2">&gt;</span>
+        <span id="typed-role"></span>
+        <span class="cursor-blink text-indigo-500 ml-0.5">|</span>
+      </div>
+      <p class="mt-6 max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        Computer Science &amp; Engineering undergraduate (<strong class="text-zinc-900 dark:text-zinc-200 font-medium">B.Tech, 2028</strong>) at KSV / LDRP-ITR with a strong foundation in Data Structures &amp; Algorithms, full-stack web development (<strong class="text-zinc-900 dark:text-zinc-200 font-medium">React.js, Next.js</strong>), and applied Deep Learning (<strong class="text-zinc-900 dark:text-zinc-200 font-medium">PyTorch, Explainable AI</strong>).
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 hover:-translate-y-0.5 transition-all">
+          View Featured Work
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/70 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:-translate-y-0.5 transition-all">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          Contact Me
+        </a>
+        <div class="flex items-center gap-2 sm:ml-2">
+          <a href="https://github.com/tusharsolanki2609" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 hover:text-indigo-500 dark:hover:text-indigo-400 hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+          <a href="https://linkedin.com/in/tushar-solanki-ba3462431" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 hover:text-indigo-500 dark:hover:text-indigo-400 hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <button onclick="copyEmail()" aria-label="Copy Email" title="Copy email address" class="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 hover:text-indigo-500 dark:hover:text-indigo-400 hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 reveal">
+        <div class="p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-sm">
+          <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400">DEGREE</div>
+          <div class="mt-1 text-base font-bold">B.Tech CSE '28</div>
+          <div class="text-xs text-zinc-500 dark:text-zinc-400">CGPA: 7.5 / 10.0</div>
+        </div>
+        <div class="p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-sm">
+          <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400">AI BENCHMARK</div>
+          <div class="mt-1 text-base font-bold text-indigo-600 dark:text-indigo-400">95.0% Acc.</div>
+          <div class="text-xs text-zinc-500 dark:text-zinc-400">0.9778 ROC-AUC</div>
+        </div>
+        <div class="p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-sm">
+          <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400">CERTIFICATION</div>
+          <div class="mt-1 text-base font-bold">IIT Madras</div>
+          <div class="text-xs text-zinc-500 dark:text-zinc-400">NPTEL &bull; 25/25 Score</div>
+        </div>
+        <div class="p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-sm">
+          <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400">LOCATION</div>
+          <div class="mt-1 text-base font-bold">Gandhinagar</div>
+          <div class="text-xs text-zinc-500 dark:text-zinc-400">Gujarat, India</div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3">
+        <span>01.</span><span>About Me</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-6">Engineering reliable software &amp; interpretable AI.</h2>
+      <div class="grid md:grid-cols-5 gap-6 items-start">
+        <div class="md:col-span-3 space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p>I'm <strong class="text-zinc-900 dark:text-zinc-100">Tushar Ajitbhai Solanki</strong>, a Computer Science &amp; Engineering undergraduate at <strong class="text-zinc-900 dark:text-zinc-100">KSV / LDRP-ITR, Gandhinagar</strong>. I enjoy bridging strong computer science fundamentals with practical engineering&mdash;whether designing clean web interfaces or training deep learning pipelines that solve real-world problems.</p>
+          <p>My recent work centers on building end-to-end Computer-Aided Diagnosis systems using <strong class="text-zinc-900 dark:text-zinc-100">PyTorch, ResNet-50, and Grad-CAM</strong>, paired with modern web stacks like <strong class="text-zinc-900 dark:text-zinc-100">React.js, Next.js, and REST APIs</strong> to make complex models genuinely usable and transparent.</p>
+        </div>
+        <div class="md:col-span-2 spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-5 space-y-3">
+          <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Quick Profile</div>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300"><i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500 shrink-0"></i><span>B.Tech CSE, KSV / LDRP-ITR</span></li>
+            <li class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300"><i data-lucide="code-2" class="w-4 h-4 text-indigo-500 shrink-0"></i><span>Full-Stack Web &amp; Deep Learning</span></li>
+            <li class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300"><i data-lucide="award" class="w-4 h-4 text-indigo-500 shrink-0"></i><span>NPTEL Python for Data Science</span></li>
+            <li class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300"><i data-lucide="map-pin" class="w-4 h-4 text-indigo-500 shrink-0"></i><span>Gandhinagar, Gujarat, India</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="skills" class="py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3">
+            <span>02.</span><span>Technical Skills</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Tools &amp; Technologies</h2>
+        </div>
+        <div id="skill-filters" class="flex flex-wrap gap-1.5">
+          <button data-filter="all" class="skill-filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition">All</button>
+          <button data-filter="languages" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition">Languages</button>
+          <button data-filter="frameworks" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition">Frameworks &amp; AI</button>
+          <button data-filter="tools" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition">Dev Tools</button>
+          <button data-filter="core" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition">Core CS</button>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div data-category="languages" class="skill-card spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-6 transition-all hover:border-indigo-500/40">
+          <div class="flex items-center gap-3 mb-4"><div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"><i data-lucide="terminal" class="w-4 h-4"></i></div><h3 class="font-semibold text-base">Languages</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">C++</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Python</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">TypeScript</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">HTML / CSS</span>
+          </div>
+        </div>
+        <div data-category="frameworks" class="skill-card spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-6 transition-all hover:border-indigo-500/40">
+          <div class="flex items-center gap-3 mb-4"><div class="p-2 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400"><i data-lucide="layers" class="w-4 h-4"></i></div><h3 class="font-semibold text-base">Frameworks, Libraries &amp; AI</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">React.js</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Next.js</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">PyTorch</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">ResNet-50</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Grad-CAM (XAI)</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">REST APIs</span>
+          </div>
+        </div>
+        <div data-category="tools" class="skill-card spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-6 transition-all hover:border-indigo-500/40">
+          <div class="flex items-center gap-3 mb-4"><div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><i data-lucide="wrench" class="w-4 h-4"></i></div><h3 class="font-semibold text-base">Developer Tools &amp; Platforms</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Git</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Vercel</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Docker</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">VS Code</span>
+          </div>
+        </div>
+        <div data-category="core" class="skill-card spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-6 transition-all hover:border-indigo-500/40">
+          <div class="flex items-center gap-3 mb-4"><div class="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400"><i data-lucide="cpu" class="w-4 h-4"></i></div><h3 class="font-semibold text-base">Core CS Fundamentals</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Data Structures &amp; Algorithms</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">OOP</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">DBMS</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Operating Systems</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-800 dark:text-zinc-200 border border-zinc-200/70 dark:border-zinc-700/70">Computer Networks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3">
+        <span>03.</span><span>Featured Project</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8">Built with Precision</h2>
+      <article class="spotlight-card rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/60 overflow-hidden shadow-xl shadow-zinc-900/5 dark:shadow-none transition-all hover:border-indigo-500/50">
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 mb-3">
+                <i data-lucide="sparkles" class="w-3 h-3"></i>
+                Flagship Deep Learning &amp; CAD System
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">NeuroScan AI</h3>
+              <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Explainable MRI Brain Tumor (Glioma vs. No Tumor) Screening Platform</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <a href="https://github.com/tusharsolanki2609" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>GitHub
+              </a>
+            </div>
+          </div>
+          <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800">
+              <div class="text-xs text-zinc-500 dark:text-zinc-400">Multi-Center Acc.</div>
+              <div class="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">95.0%</div>
+              <div class="text-[11px] text-zinc-500">800-scan cohort</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800">
+              <div class="text-xs text-zinc-500 dark:text-zinc-400">ROC-AUC Score</div>
+              <div class="text-xl font-bold font-mono text-indigo-600 dark:text-indigo-400 mt-0.5">0.9778</div>
+              <div class="text-[11px] text-zinc-500">0.8559 primary test</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800">
+              <div class="text-xs text-zinc-500 dark:text-zinc-400">Dataset Scale</div>
+              <div class="text-xl font-bold font-mono mt-0.5">2,425</div>
+              <div class="text-[11px] text-zinc-500">Deduplicated MRIs</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800">
+              <div class="text-xs text-zinc-500 dark:text-zinc-400">Interfaces</div>
+              <div class="text-xl font-bold font-mono mt-0.5">3 Modes</div>
+              <div class="text-[11px] text-zinc-500">Web App &bull; API &bull; CLI</div>
+            </div>
+          </div>
+          <div class="mt-6 space-y-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 mt-1 shrink-0"></i>
+              <p><strong class="text-zinc-900 dark:text-white">Supervised Deep Learning CAD System:</strong> Fine-tuned a ResNet-50 backbone (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">layer3</code>, <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">layer4</code>) on 2,425 deduplicated MRI scans to classify Glioma vs. No Tumor, reaching 95.0% accuracy / 0.9778 ROC-AUC on an 800-scan multi-center cohort (77.56% / 0.8559 on the 205-scan primary test set).</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 mt-1 shrink-0"></i>
+              <p><strong class="text-zinc-900 dark:text-white">Automated Preprocessing &amp; Imbalance Handling:</strong> Engineered contour-based brain cropping, intensity standardization, <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">WeightedRandomSampler</code>, and class-weighted Focal Loss (&gamma; = 2.0).</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 mt-1 shrink-0"></i>
+              <p><strong class="text-zinc-900 dark:text-white">Explainability &amp; Safety Mechanisms:</strong> Integrated Grad-CAM visual heatmaps, dual-pass horizontal-flip Test-Time Augmentation (TTA), and a &lt;60% low-confidence caution flag for interpretable preliminary screening.</p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-zinc-200/70 dark:border-zinc-800/80 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Python</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">PyTorch</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">ResNet-50</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Grad-CAM</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">REST API</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Focal Loss</span>
+          </div>
+        </div>
+      </article>
+      <div class="mt-5 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-zinc-100/40 dark:bg-zinc-900/20">
+        <div>
+          <h4 class="font-semibold text-base">Explore More Code &amp; Experiments</h4>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">Check out my ongoing full-stack apps, DSA solutions, and coursework repositories on GitHub.</p>
+        </div>
+        <a href="https://github.com/tusharsolanki2609" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:opacity-90 transition shrink-0">
+          <i data-lucide="github" class="w-4 h-4"></i>github.com/tusharsolanki2609
+        </a>
+      </div>
+    </section>
+    <section id="credentials" class="py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3">
+        <span>04.</span><span>Education &amp; Certifications</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8">Academic Background</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <h3 class="text-sm font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500"></i>Education
+          </h3>
+          <div class="relative pl-6 border-l-2 border-zinc-200 dark:border-zinc-800 space-y-6">
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-indigo-500 ring-4 ring-zinc-50 dark:ring-[#09090b]"></span>
+              <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">Aug 2024 &ndash; May 2028</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">CGPA: 7.5 / 10.0</span>
+                </div>
+                <h4 class="mt-2 font-bold text-base">B.Tech in Computer Science &amp; Engineering</h4>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">KSV / LDRP-ITR &bull; Gandhinagar, Gujarat</p>
+              </div>
+            </div>
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-[#09090b]"></span>
+              <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">2023 &ndash; 2024</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">70.2%</span>
+                </div>
+                <h4 class="mt-2 font-bold text-base">Class XII (GSEB)</h4>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">Ultra Vision Academy &bull; Surendranagar, Gujarat</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-sm font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-indigo-500"></i>Certifications &amp; Achievements
+          </h3>
+          <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">NPTEL / SWAYAM &bull; IIT Madras</span>
+                <h4 class="mt-2.5 font-bold text-lg">Python for Data Science</h4>
+                <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">Jan &ndash; Feb 2026 &bull; 4-Week Course (2 Credits Recommended)</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-500/10 text-amber-500 shrink-0"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between text-sm">
+              <span class="text-zinc-600 dark:text-zinc-400">Online Assignments Score</span>
+              <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">25 / 25 (100%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/60 p-6 sm:p-10">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3">
+              <span>05.</span><span>Get In Touch</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Let's build something impactful.</h2>
+            <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">Looking for a motivated Computer Science intern or entry-level developer? Reach out directly via email, phone, or LinkedIn.</p>
+            <div class="mt-6 space-y-3 text-sm">
+              <div class="flex items-center gap-3">
+                <i data-lucide="mail" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                <a href="mailto:tusharsolanki2609@gmail.com" class="hover:text-indigo-500 transition font-mono text-xs sm:text-sm">tusharsolanki2609@gmail.com</a>
+                <button onclick="copyEmail()" class="text-xs px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 hover:bg-indigo-500/20 text-zinc-600 dark:text-zinc-300 transition">Copy</button>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                <a href="tel:+919327610276" class="hover:text-indigo-500 transition font-mono text-xs sm:text-sm">+91-9327610276</a>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="linkedin" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                <a href="https://linkedin.com/in/tushar-solanki-ba3462431" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition text-xs sm:text-sm truncate">linkedin.com/in/tushar-solanki-ba3462431</a>
+              </div>
+            </div>
+          </div>
+          <form id="contact-form" class="space-y-3.5">
+            <div>
+              <label for="name" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">Your Name</label>
+              <input id="name" type="text" required placeholder="Recruiter / Hiring Manager" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">Your Email</label>
+              <input id="email" type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition" />
+            </div>
+            <div>
+              <label for="message" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">Message</label>
+              <textarea id="message" rows="3" required placeholder="Hi Tushar, I'd like to connect regarding..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition">
+              <i data-lucide="send" class="w-4 h-4"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-zinc-200/70 dark:border-zinc-800/70 py-8 mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <p>&copy; <span id="year"></span> Tushar Ajitbhai Solanki. Built for speed &amp; clarity.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/tusharsolanki2609" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition">GitHub</a>
+        <a href="https://linkedin.com/in/tushar-solanki-ba3462431" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold shadow-xl flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toast-msg">Email copied to clipboard!</span>
+  </div>
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light') { html.classList.remove('dark'); } else { html.classList.add('dark'); }
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach((link) => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    const roles = ['Computer Science Undergraduate', 'Full-Stack Developer (React & Next.js)', 'Deep Learning & Explainable AI Builder', 'DSA & Problem Solver (C++ / Python)'];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    const typedEl = document.getElementById('typed-role');
+    function typeLoop() {
+      const current = roles[roleIdx];
+      typedEl.textContent = deleting ? current.substring(0, charIdx--) : current.substring(0, charIdx++);
+      let speed = deleting ? 35 : 65;
+      if (!deleting && charIdx > current.length) { speed = 1800; deleting = true; }
+      else if (deleting && charIdx < 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; charIdx = 0; speed = 350; }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + '%';
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+    const filterBtns = document.querySelectorAll('.skill-filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-indigo-600', 'text-white');
+          b.classList.add('bg-zinc-200/70', 'dark:bg-zinc-800/80', 'text-zinc-700', 'dark:text-zinc-300');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white');
+        btn.classList.remove('bg-zinc-200/70', 'dark:bg-zinc-800/80', 'text-zinc-700', 'dark:text-zinc-300');
+        skillCards.forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) card.classList.remove('hidden');
+          else card.classList.add('hidden');
+        });
+      });
+    });
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+    function copyEmail() {
+      navigator.clipboard.writeText('tusharsolanki2609@gmail.com');
+      showToast('Email copied: tusharsolanki2609@gmail.com');
+    }
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      window.location.href = `mailto:tusharsolanki2609@gmail.com?subject=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
+      showToast('Opening your email client...');
+    });
+  </script>
+</body>
+</html>
