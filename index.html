@@ -793,14 +793,46 @@
       showToast('Email copied: tusharsolanki2609@gmail.com');
     }
 
-    // Contact Form Handler
-    document.getElementById('contact-form').addEventListener('submit', (e) => {
+   // Contact Form Handler (Web3Forms)
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnHTML = submitBtn.innerHTML;
       const name = document.getElementById('name').value.trim();
       const email = document.getElementById('email').value.trim();
       const message = document.getElementById('message').value.trim();
-      window.location.href = `mailto:tusharsolanki2609@gmail.com?subject=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
-      showToast('Opening your email client...');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: '82daea86-7ac5-4653-b8ac-e7c432dfa7eb',
+            subject: `Portfolio Inquiry from ${name}`,
+            from_name: name,
+            name,
+            email,
+            message,
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Message sent! I will get back to you soon.');
+          form.reset();
+        } else {
+          showToast('Could not send message. Please email me directly.');
+        }
+      } catch (_) {
+        showToast('Network error. Please email tusharsolanki2609@gmail.com.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+        lucide.createIcons();
+      }
     });
   </script>
 </body>
