@@ -12,7 +12,813 @@
   <script>
     tailwind.config = {
       darkMode: 'class',
+      theme: {<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tushar Solanki | Software Engineer &amp; AI Developer</title>
+  <meta name="description" content="Tushar Ajitbhai Solanki — Computer Science undergrad building full-stack React/Next.js web apps and explainable PyTorch deep learning systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
       theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: { 'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite' },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(113, 113, 122, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.7); }
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(128, 128, 128, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(128, 128, 128, 0.06) 1px, transparent 1px);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .spotlight-card { position: relative; overflow: hidden; }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.12), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 font-sans antialiased overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-300 transition-colors duration-300">
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 z-[60] w-0 transition-all duration-75"></div>
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-grid"></div>
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[680px] h-[380px] rounded-full bg-indigo-500/12 dark:bg-indigo-500/10 blur-[120px] animate-pulse-slow"></div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-[#09090b]/80 border-b border-zinc-200/80 dark:border-zinc-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="#top" class="font-mono font-semibold text-sm sm:text-base tracking-tight flex items-center gap-2 shrink-0 group">
+          <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-bold shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">TS</span>
+          <span class="hidden sm:inline text-zinc-900 dark:text-zinc-100">Tushar</span>
+        </a>
+        <!-- Prominent Header Availability Badge -->
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/15 transition truncate max-w-[195px] sm:max-w-none">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="hidden lg:inline">Open to Internships &amp; Placements</span>
+          <span class="lg:hidden truncate">Open to Internships</span>
+        </a>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium shrink-0">
+        <a href="#skills" class="px-2.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Skills</a>
+        <a href="#projects" class="px-2.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Projects</a>
+        <a href="#learning" class="px-2.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Learning</a>
+        <a href="#credentials" class="px-2.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Education</a>
+        <a href="#contact" class="px-2.5 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60 transition">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="./resume.pdf" onclick="handleResumeDownload(event)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition shadow-sm">
+          <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+          Resume
+        </a>
+        <button id="theme-toggle" aria-label="Toggle color theme" class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <button id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition">
+          <i id="menu-icon-open" data-lucide="menu" class="w-4 h-4"></i>
+          <i id="menu-icon-close" data-lucide="x" class="w-4 h-4 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090b] px-4 py-4 space-y-1 shadow-xl">
+      <div class="pb-3 mb-2 border-b border-zinc-200/70 dark:border-zinc-800/70">
+        <span class="inline-flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          Open to Software Engineering Internships &amp; Placements
+        </span>
+      </div>
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">About</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Skills &amp; Proficiency</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Projects</a>
+      <a href="#learning" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Currently Learning</a>
+      <a href="#credentials" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Education &amp; Certifications</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Contact</a>
+      <div class="pt-3 mt-2 border-t border-zinc-200/70 dark:border-zinc-800/70 grid grid-cols-2 gap-2">
+        <a href="./resume.pdf" onclick="handleResumeDownload(event)" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>Download CV
+        </a>
+        <a href="mailto:tusharsolanki2609@gmail.com" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>Email me
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6">
+    <!-- HERO SECTION -->
+    <section class="pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-8 sm:gap-10">
+        <div class="flex-1 min-w-0">
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.1]">
+            Tushar Solanki
+          </h1>
+          <!-- Clear "what I do" one-liner under the name -->
+          <p class="mt-3 text-base sm:text-xl font-semibold text-indigo-600 dark:text-indigo-400 leading-snug">
+            CS undergrad building full-stack React &amp; Next.js web apps and explainable PyTorch AI systems.
+          </p>
+          <!-- Single condensed sentence for skimmers -->
+          <p class="mt-3.5 max-w-xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            B.Tech CSE '28 student at KSV / LDRP-ITR combining strong <strong class="text-zinc-900 dark:text-zinc-200 font-medium">DSA</strong> fundamentals, <strong class="text-zinc-900 dark:text-zinc-200 font-medium">REST APIs</strong>, and IIT Madras NPTEL-certified <strong class="text-zinc-900 dark:text-zinc-200 font-medium">Python</strong> skills to ship reliable software.
+          </p>
+
+          <!-- Side-by-side Download CV & Email me buttons -->
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <div class="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
+              <a href="./resume.pdf" onclick="handleResumeDownload(event)" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+                <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                Download CV
+              </a>
+              <a href="mailto:tusharsolanki2609@gmail.com" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl text-sm font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:-translate-y-0.5 transition-all whitespace-nowrap">
+                <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                Email me
+              </a>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="https://github.com/tusharsolanki2609" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 hover:text-indigo-500 dark:hover:text-indigo-400 hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+              </a>
+              <a data-social="li" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 hover:text-indigo-500 dark:hover:text-indigo-400 hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              </a>
+              <a href="tel:+919327610276" aria-label="Call +91-9327610276" title="Call +91-9327610276" class="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 hover:text-indigo-500 dark:hover:text-indigo-400 hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Photo -->
+        <div id="photo-wrap" class="shrink-0 flex justify-start md:justify-end">
+          <div class="relative group">
+            <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-indigo-500 via-sky-500 to-emerald-400 opacity-30 blur-md group-hover:opacity-55 transition duration-500"></div>
+            <img
+              id="profile-photo"
+              src="./WhatsApp%20Image%202026-12-18%20at%201.33.43%20PM.jpeg"
+              alt="Tushar Ajitbhai Solanki"
+              onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./profile.jpg';}else{document.getElementById('photo-wrap').style.display='none';}"
+              class="relative w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 rounded-full object-cover object-top border-2 border-zinc-200 dark:border-zinc-700 shadow-2xl bg-white"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile-Safe Stat Blocks -->
+      <div class="mt-10 sm:mt-14 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 reveal">
+        <div class="min-w-0 p-3.5 sm:p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-zinc-900/40 backdrop-blur-sm">
+          <div class="text-[10px] sm:text-xs font-mono text-zinc-500 dark:text-zinc-400 truncate">DEGREE</div>
+          <div class="mt-1 text-sm sm:text-base font-bold truncate">B.Tech CSE '28</div>
+          <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">CGPA: 7.5 / 10.0</div>
+        </div>
+        <div class="min-w-0 p-3.5 sm:p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-zinc-900/40 backdrop-blur-sm">
+          <div class="text-[10px] sm:text-xs font-mono text-zinc-500 dark:text-zinc-400 truncate">AI BENCHMARK</div>
+          <div class="mt-1 text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-400 truncate">95.0% Acc.</div>
+          <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">0.9778 ROC-AUC</div>
+        </div>
+        <div class="min-w-0 p-3.5 sm:p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-zinc-900/40 backdrop-blur-sm">
+          <div class="text-[10px] sm:text-xs font-mono text-zinc-500 dark:text-zinc-400 truncate">CERTIFICATION</div>
+          <div class="mt-1 text-sm sm:text-base font-bold truncate">IIT Madras</div>
+          <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">NPTEL &bull; 25/25</div>
+        </div>
+        <div class="min-w-0 p-3.5 sm:p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-zinc-900/40 backdrop-blur-sm">
+          <div class="text-[10px] sm:text-xs font-mono text-zinc-500 dark:text-zinc-400 truncate">LOCATION</div>
+          <div class="mt-1 text-sm sm:text-base font-bold truncate">Gandhinagar</div>
+          <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">Gujarat, India</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-14 sm:py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3">
+        <span>01.</span><span>About</span>
+      </div>
+      <div class="grid md:grid-cols-5 gap-6 items-start">
+        <div class="md:col-span-3 space-y-3.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p>I'm <strong class="text-zinc-900 dark:text-zinc-100">Tushar Ajitbhai Solanki</strong>, a Computer Science &amp; Engineering undergraduate at <strong class="text-zinc-900 dark:text-zinc-100">KSV / LDRP-ITR, Gandhinagar</strong>. I focus on pairing solid CS fundamentals with hands-on software engineering across full-stack web apps and applied deep learning.</p>
+          <p>My flagship project, <strong class="text-zinc-900 dark:text-zinc-100">NeuroScan AI</strong>, wraps a fine-tuned PyTorch ResNet-50 model and Grad-CAM visual explanations inside a usable web app, REST API, and CLI.</p>
+        </div>
+        <div class="md:col-span-2 spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/50 p-5 space-y-3">
+          <div class="text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Quick Facts</div>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300"><i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500 shrink-0"></i><span>B.Tech CSE, KSV / LDRP-ITR</span></li>
+            <li class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300"><i data-lucide="code-2" class="w-4 h-4 text-indigo-500 shrink-0"></i><span>React, Next.js, Python &amp; PyTorch</span></li>
+            <li class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300"><i data-lucide="award" class="w-4 h-4 text-indigo-500 shrink-0"></i><span>IIT Madras NPTEL Certified (25/25)</span></li>
+            <li class="flex items-center gap-3 text-zinc-700 dark:text-zinc-300"><i data-lucide="map-pin" class="w-4 h-4 text-indigo-500 shrink-0"></i><span>Gandhinagar, Gujarat, India</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS: PROFICIENCY VIEW + CATEGORY VIEW -->
+    <section id="skills" class="py-14 sm:py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+            <span>02.</span><span>Technical Skills</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Skills &amp; Proficiency</h2>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <div class="inline-flex p-1 rounded-xl bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 self-start sm:self-auto">
+          <button id="btn-view-proficiency" type="button" onclick="setSkillView('proficiency')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">
+            By Proficiency
+          </button>
+          <button id="btn-view-category" type="button" onclick="setSkillView('category')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">
+            By Category
+          </button>
+        </div>
+      </div>
+
+      <!-- Proficiency View (Default) -->
+      <div id="skills-proficiency" class="grid md:grid-cols-3 gap-4">
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-base">Advanced</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">Daily Drivers</span>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">Core languages and ML foundations used extensively in projects and coursework.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">Python</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">C++</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">DSA</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">PyTorch</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">HTML / CSS</span>
+          </div>
+        </div>
+
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-base">Strong</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/20">Production Ready</span>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">Web frameworks, APIs, and applied AI tools used to build end-to-end apps.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">React</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">Next.js</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">REST APIs</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">TypeScript</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">ResNet-50</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">Grad-CAM</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">Git &amp; GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">OOP &amp; DBMS</span>
+          </div>
+        </div>
+
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-base">Comfortable</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">Growing Depth</span>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">Deployment tooling and systems fundamentals actively deepened in projects.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">Docker</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">Vercel</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">Operating Systems</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">Computer Networks</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">VS Code</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category View (Toggleable) -->
+      <div id="skills-category" class="hidden grid sm:grid-cols-2 gap-4">
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-4"><div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"><i data-lucide="terminal" class="w-4 h-4"></i></div><h3 class="font-semibold text-base">Languages</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">C++</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">Python</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">TypeScript</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">HTML / CSS</span>
+          </div>
+        </div>
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-4"><div class="p-2 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400"><i data-lucide="layers" class="w-4 h-4"></i></div><h3 class="font-semibold text-base">Frameworks, Libraries &amp; AI</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">React</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">Next.js</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">PyTorch</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">ResNet-50</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">Grad-CAM</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">REST APIs</span>
+          </div>
+        </div>
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-4"><div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><i data-lucide="wrench" class="w-4 h-4"></i></div><h3 class="font-semibold text-base">Developer Tools</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">Git</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">Vercel</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">Docker</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">VS Code</span>
+          </div>
+        </div>
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-4"><div class="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400"><i data-lucide="cpu" class="w-4 h-4"></i></div><h3 class="font-semibold text-base">Core CS Fundamentals</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">DSA</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">OOP</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">DBMS</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">Operating Systems</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">Computer Networks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT -->
+    <section id="projects" class="py-14 sm:py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+        <span>03.</span><span>Featured Project</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-7">Selected Work</h2>
+      <article class="spotlight-card rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/60 overflow-hidden shadow-xl shadow-zinc-900/5 dark:shadow-none transition-all hover:border-indigo-500/50">
+        <div class="p-5 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 mb-3">
+                <i data-lucide="sparkles" class="w-3 h-3"></i>
+                Deep Learning &amp; Computer-Aided Diagnosis
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">NeuroScan AI</h3>
+              <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Explainable MRI Brain Tumor (Glioma vs. No Tumor) Screening Platform</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://github.com/tusharsolanki2609" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Project Metrics (Mobile Safe) -->
+          <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="min-w-0 p-3 sm:p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800">
+              <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">Multi-Center Acc.</div>
+              <div class="text-lg sm:text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">95.0%</div>
+              <div class="text-[11px] text-zinc-500 truncate">800-scan cohort</div>
+            </div>
+            <div class="min-w-0 p-3 sm:p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800">
+              <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">ROC-AUC Score</div>
+              <div class="text-lg sm:text-xl font-bold font-mono text-indigo-600 dark:text-indigo-400 mt-0.5">0.9778</div>
+              <div class="text-[11px] text-zinc-500 truncate">0.8559 primary test</div>
+            </div>
+            <div class="min-w-0 p-3 sm:p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800">
+              <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">Dataset Scale</div>
+              <div class="text-lg sm:text-xl font-bold font-mono mt-0.5">2,425</div>
+              <div class="text-[11px] text-zinc-500 truncate">Deduplicated MRIs</div>
+            </div>
+            <div class="min-w-0 p-3 sm:p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800">
+              <div class="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 truncate">Interfaces</div>
+              <div class="text-lg sm:text-xl font-bold font-mono mt-0.5">3 Modes</div>
+              <div class="text-[11px] text-zinc-500 truncate">Web App &bull; API &bull; CLI</div>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 mt-1 shrink-0"></i>
+              <p><strong class="text-zinc-900 dark:text-white">Supervised Deep Learning CAD System:</strong> Fine-tuned a ResNet-50 backbone (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">layer3</code>, <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">layer4</code>) on 2,425 deduplicated MRI scans to classify Glioma vs. No Tumor, achieving 95.0% accuracy / 0.9778 ROC-AUC on an 800-scan multi-center cohort (77.56% / 0.8559 on the 205-scan primary test set).</p>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 mt-1 shrink-0"></i>
+              <p><strong class="text-zinc-900 dark:text-white">Automated Preprocessing &amp; Imbalance Handling:</strong> Engineered contour-based brain cropping, intensity standardization, <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">WeightedRandomSampler</code>, and class-weighted Focal Loss (&gamma; = 2.0).</p>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 mt-1 shrink-0"></i>
+              <p><strong class="text-zinc-900 dark:text-white">Explainability &amp; Safety Mechanisms:</strong> Integrated Grad-CAM heatmaps, dual-pass horizontal-flip Test-Time Augmentation (TTA), and a &lt;60% low-confidence caution flag via web app, REST API, and CLI.</p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-zinc-200/70 dark:border-zinc-800/80 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Python</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">PyTorch</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">ResNet-50</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Grad-CAM</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">REST APIs</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CURRENTLY LEARNING / NEXT UP & COLLABORATION SIGNALS -->
+    <section id="learning" class="py-14 sm:py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+        <span>04.</span><span>Momentum &amp; Collaboration</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Currently Learning &amp; Next Up</h2>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl mb-7">
+        What I am actively studying right now and where I want to collaborate next.
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"><i data-lucide="scan-eye" class="w-4 h-4"></i></div>
+            <h3 class="font-semibold text-sm sm:text-base">Advanced Computer Vision</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Exploring Vision Transformers (ViT), multi-class medical imaging segmentation, and ONNX model optimization for faster inference.
+          </p>
+        </div>
+
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="p-2 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400"><i data-lucide="server" class="w-4 h-4"></i></div>
+            <h3 class="font-semibold text-sm sm:text-base">System Design &amp; Backend</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Learning scalable REST APIs, caching patterns, database indexing, and clean Docker containerization for production deployments.
+          </p>
+        </div>
+
+        <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><i data-lucide="git-pull-request" class="w-4 h-4"></i></div>
+            <h3 class="font-semibold text-sm sm:text-base">Open Source &amp; Hackathons</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Actively seeking team hackathons, collaborative college engineering builds, and open-source issues in React, Next.js, and PyTorch.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS -->
+    <section id="credentials" class="py-14 sm:py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+        <span>05.</span><span>Education &amp; Certifications</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-7">Academic Background</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500"></i>Education
+          </h3>
+          <div class="relative pl-5 sm:pl-6 border-l-2 border-zinc-200 dark:border-zinc-800 space-y-5">
+            <div class="relative">
+              <span class="absolute -left-[27px] sm:-left-[31px] top-1.5 w-3 h-3 rounded-full bg-indigo-500 ring-4 ring-zinc-50 dark:ring-[#09090b]"></span>
+              <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">Aug 2024 &ndash; May 2028</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">CGPA: 7.5 / 10.0</span>
+                </div>
+                <h4 class="mt-2 font-bold text-sm sm:text-base">B.Tech in Computer Science &amp; Engineering</h4>
+                <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">KSV / LDRP-ITR &bull; Gandhinagar, Gujarat</p>
+              </div>
+            </div>
+            <div class="relative">
+              <span class="absolute -left-[27px] sm:-left-[31px] top-1.5 w-3 h-3 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-[#09090b]"></span>
+              <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">2023 &ndash; 2024</span>
+                  <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">70.2%</span>
+                </div>
+                <h4 class="mt-2 font-bold text-sm sm:text-base">Class XII (GSEB)</h4>
+                <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">Ultra Vision Academy &bull; Surendranagar, Gujarat</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-indigo-500"></i>Certifications &amp; Achievements
+          </h3>
+          <div class="spotlight-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-900/50 p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">NPTEL / SWAYAM &bull; IIT Madras</span>
+                <h4 class="mt-2.5 font-bold text-base sm:text-lg">Python for Data Science</h4>
+                <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">Jan &ndash; Feb 2026 &bull; 4-Week Course (2 Credits)</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-500/10 text-amber-500 shrink-0"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between text-xs sm:text-sm gap-2">
+              <span class="text-zinc-600 dark:text-zinc-400">Online Assignments Score</span>
+              <span class="font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">25 / 25 (100%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION (CLICKABLE MAILTO + TEL + MOBILE SAFE FORM) -->
+    <section id="contact" class="py-14 sm:py-16 border-t border-zinc-200/70 dark:border-zinc-800/70 reveal">
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/60 p-5 sm:p-10 overflow-hidden">
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+              <span>06.</span><span>Contact</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Reach out in one click.</h2>
+            <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Available for software engineering internships, placement roles, and technical collaborations.
+            </p>
+
+            <div class="mt-6 space-y-3 text-sm">
+              <!-- Clickable Email (mailto:) -->
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800">
+                <a href="mailto:tusharsolanki2609@gmail.com" class="inline-flex items-center gap-2.5 text-indigo-600 dark:text-indigo-400 hover:underline font-mono text-xs sm:text-sm break-all min-w-0">
+                  <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                  <span>tusharsolanki2609@gmail.com</span>
+                </a>
+                <button type="button" onclick="copyEmail()" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 hover:bg-indigo-500/20 text-zinc-700 dark:text-zinc-300 font-medium transition shrink-0">Copy</button>
+              </div>
+
+              <!-- Clickable Phone (tel:) -->
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800">
+                <a href="tel:+919327610276" class="inline-flex items-center gap-2.5 text-indigo-600 dark:text-indigo-400 hover:underline font-mono text-xs sm:text-sm">
+                  <i data-lucide="phone" class="w-4 h-4 shrink-0"></i>
+                  <span>+91-9327610276</span>
+                </a>
+                <span class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">Tap to call</span>
+              </div>
+
+              <!-- Clickable LinkedIn & GitHub -->
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <a href="https://github.com/tusharsolanki2609" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/70 hover:border-indigo-500/50 text-xs font-semibold transition">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  GitHub
+                </a>
+                <a data-social="li" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/70 hover:border-indigo-500/50 text-xs font-semibold transition">
+                  <svg class="w-4 h-4 text-indigo-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile-Friendly Contact Form -->
+          <form id="contact-form" class="space-y-3.5 w-full min-w-0">
+            <div>
+              <label for="name" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Your Name</label>
+              <input id="name" type="text" required placeholder="Recruiter / Hiring Manager" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Your Email</label>
+              <input id="email" type="email" required placeholder="name@company.com" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition" />
+            </div>
+            <div>
+              <label for="message" class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5">Message</label>
+              <textarea id="message" rows="3" required placeholder="Hi Tushar, I'd like to connect regarding..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition">
+              <i data-lucide="send" class="w-4 h-4"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200/70 dark:border-zinc-800/70 py-8 mt-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <p>&copy; <span id="year"></span> Tushar Ajitbhai Solanki</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="./resume.pdf" onclick="handleResumeDownload(event)" class="hover:text-indigo-500 transition">Download CV</a>
+        <a href="mailto:tusharsolanki2609@gmail.com" class="hover:text-indigo-500 transition">Email</a>
+        <a href="tel:+919327610276" class="hover:text-indigo-500 transition">Phone</a>
+        <a href="https://github.com/tusharsolanki2609" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition">GitHub</a>
+        <a data-social="li" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 translate-y-24 opacity-0 transition-all duration-300 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 text-xs font-semibold shadow-xl flex items-center justify-center sm:justify-start gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // LinkedIn URL setup
+    const liDomain = ['linkedin', 'com'].join('.');
+    const liPath = '/in/tushar-solanki-ba3462431';
+    const liFullUrl = 'https://' + liDomain + liPath;
+    document.querySelectorAll('a[data-social="li"]').forEach((a) => { a.href = liFullUrl; });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme Toggle
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'light') { html.classList.remove('dark'); } else { html.classList.add('dark'); }
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Collapse Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    function toggleMobileMenu(forceClose) {
+      const isHidden = forceClose ? true : !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isHidden);
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+    }
+    mobileBtn.addEventListener('click', () => toggleMobileMenu(false));
+    document.querySelectorAll('.mobile-link').forEach((link) => link.addEventListener('click', () => toggleMobileMenu(true)));
+
+    // Skills View Switcher (Proficiency vs Category)
+    function setSkillView(mode) {
+      const profPanel = document.getElementById('skills-proficiency');
+      const catPanel = document.getElementById('skills-category');
+      const btnProf = document.getElementById('btn-view-proficiency');
+      const btnCat = document.getElementById('btn-view-category');
+      const isProf = mode === 'proficiency';
+      profPanel.classList.toggle('hidden', !isProf);
+      catPanel.classList.toggle('hidden', isProf);
+      btnProf.className = isProf
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
+      btnCat.className = !isProf
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
+    }
+
+    // Real Resume Download (serves ./resume.pdf if present, otherwise generates ATS 1-page PDF on the fly)
+    async function handleResumeDownload(e) {
+      e.preventDefault();
+      try {
+        const res = await fetch('./resume.pdf', { method: 'HEAD' });
+        if (res.ok && (res.headers.get('content-type') || '').includes('pdf')) {
+          const a = document.createElement('a');
+          a.href = './resume.pdf';
+          a.download = 'Tushar_Solanki_Resume.pdf';
+          a.target = '_blank';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('Downloading Resume PDF...');
+          return;
+        }
+      } catch (_) {}
+
+      if (window.jspdf && window.jspdf.jsPDF) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+        const margin = 44;
+        const maxW = 595 - margin * 2;
+        let y = 52;
+
+        const addLine = () => {
+          doc.setDrawColor(190);
+          doc.line(margin, y, 595 - margin, y);
+          y += 14;
+        };
+        const addHeading = (title) => {
+          y += 6;
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10.5);
+          doc.setTextColor(30, 41, 59);
+          doc.text(title, margin, y);
+          y += 5;
+          addLine();
+        };
+        const addWrapped = (text, size = 9.5, style = 'normal', indent = 0) => {
+          doc.setFont('helvetica', style);
+          doc.setFontSize(size);
+          doc.setTextColor(35, 35, 40);
+          const lines = doc.splitTextToSize(text, maxW - indent);
+          doc.text(lines, margin + indent, y);
+          y += lines.length * (size + 3.6);
+        };
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(18);
+        doc.setTextColor(15, 23, 42);
+        doc.text('TUSHAR AJITBHAI SOLANKI', margin, y);
+        y += 17;
+        addWrapped('+91-9327610276  |  tusharsolanki2609@gmail.com  |  github.com/tusharsolanki2609  |  tusharsolanki.vercel.app', 9, 'normal');
+        y += 4;
+
+        addHeading('PROFESSIONAL SUMMARY');
+        addWrapped('Computer Science & Engineering undergraduate (B.Tech, 2028) at KSV / LDRP-ITR with a strong foundation in Data Structures & Algorithms, Python, C++, and full-stack web development (React, Next.js). Experienced in building deep learning and Computer-Aided Diagnosis systems using PyTorch, ResNet-50, and Explainable AI (Grad-CAM), backed by NPTEL certification in Python for Data Science (IIT Madras).');
+        y += 4;
+
+        addHeading('EDUCATION');
+        addWrapped('KSV / LDRP-ITR, Gandhinagar — B.Tech in Computer Science & Engineering (CGPA: 7.5/10.0)   [Aug 2024 - May 2028]', 9.5, 'bold');
+        addWrapped('Ultra Vision Academy, Surendranagar — Class XII (GSEB), Percentage: 70.2%   [2023 - 2024]', 9.5, 'normal');
+        y += 4;
+
+        addHeading('TECHNICAL SKILLS');
+        addWrapped('Languages: C++, Python, JavaScript, TypeScript, SQL, HTML/CSS');
+        addWrapped('Frameworks & AI: React, Next.js, PyTorch, ResNet-50, Grad-CAM, REST APIs');
+        addWrapped('Developer Tools: Git, GitHub, Vercel, Docker, VS Code');
+        addWrapped('Core CS Fundamentals: Data Structures & Algorithms (DSA), OOP, DBMS, Operating Systems, Computer Networks');
+        y += 4;
+
+        addHeading('PROJECTS');
+        addWrapped('NeuroScan AI  |  Python, PyTorch, ResNet-50, Grad-CAM, REST API', 10, 'bold');
+        addWrapped('- Built a supervised deep learning Computer-Aided Diagnosis (CAD) system using a fine-tuned ResNet-50 backbone (layer3, layer4) on 2,425 deduplicated MRI scans to classify Glioma vs. No Tumor, achieving 95.0% accuracy and 0.9778 ROC-AUC on an 800-scan multi-center cohort (77.56% / 0.8559 on the 205-scan primary test set).', 9.2, 'normal', 8);
+        addWrapped('- Engineered an automated preprocessing and training pipeline featuring contour-based brain cropping, intensity standardization, WeightedRandomSampler, and class-weighted Focal Loss (gamma = 2.0) to handle class imbalance.', 9.2, 'normal', 8);
+        addWrapped('- Integrated Explainable AI (Grad-CAM heatmaps), dual-pass horizontal-flip Test-Time Augmentation, and a <60% low-confidence caution flag to deliver interpretable preliminary screening via a web app, REST API, and CLI.', 9.2, 'normal', 8);
+        y += 4;
+
+        addHeading('ACHIEVEMENTS & CERTIFICATIONS');
+        addWrapped('Python for Data Science — NPTEL / SWAYAM, IIT Madras (Jan-Feb 2026): 4-week course, 2 credits recommended; scored 25/25 in online assignments.');
+
+        doc.save('Tushar_Solanki_Resume.pdf');
+        showToast('Resume PDF downloaded!');
+      } else {
+        window.print();
+      }
+    }
+
+    // Scroll Progress & Reveal
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + '%';
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Spotlight Hover
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Toast & Copy Email
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2600);
+    }
+    function copyEmail() {
+      navigator.clipboard.writeText('tusharsolanki2609@gmail.com');
+      showToast('Email copied: tusharsolanki2609@gmail.com');
+    }
+
+    // Contact Form Handler
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      window.location.href = `mailto:tusharsolanki2609@gmail.com?subject=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
+      showToast('Opening your email client...');
+    });
+  </script>
+</body>
+</html>
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
