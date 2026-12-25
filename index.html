@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,6 +23,74 @@
       },
     };
   </script>
+  <style>
+  :root {
+    --bg-page: #FAF7F2;
+    --bg-surface: #FFFFFF;
+    --border-subtle: #E7DCC8;
+    --accent-primary: #6B2038;
+    --accent-hover: #54182B;
+    --text-primary: #242424;
+    --text-muted: #595959;
+  }
+
+  body {
+    background-color: var(--bg-page) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 40px !important;
+    font-weight: 700 !important;
+    color: var(--accent-primary) !important;
+  }
+  h2 {
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+  }
+  small {
+    font-size: 14px !important;
+  }
+
+  /* Surfaces, Cards & Navbar */
+  header, nav, section > div[class*="bg-"], .bg-zinc-900, .bg-slate-900, .bg-neutral-900 {
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* Primary Buttons & Accents (Burgundy) */
+  a[class*="bg-indigo"], button[class*="bg-indigo"],
+  a[class*="bg-purple"], button[class*="bg-purple"],
+  a[class*="bg-violet"], button[class*="bg-violet"] {
+    background-color: var(--accent-primary) !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+  }
+  a[class*="bg-indigo"]:hover, button[class*="bg-indigo"]:hover,
+  a[class*="bg-purple"]:hover, button[class*="bg-purple"]:hover,
+  a[class*="bg-violet"]:hover, button[class*="bg-violet"]:hover {
+    background-color: var(--accent-hover) !important;
+  }
+
+  /* Accent Text */
+  [class*="text-indigo"], [class*="text-purple"], [class*="text-violet"] {
+    color: var(--accent-primary) !important;
+  }
+
+  /* Inputs */
+  input, textarea {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+    border-radius: 8px !important;
+  }
+</style>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
   <style>
